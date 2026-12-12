@@ -331,9 +331,12 @@ def main():
     ips = sorted({s["host"] for s in servers if IPV4.match(s["host"])})
     countries = geo(ips)
 
+    manual_servers = [s for s in servers if s.get("manual")]
     by_country = {}
     for s in servers:
-        cc = s.get("country") or countries.get(s["host"])
+        if s.get("manual"):
+            continue
+        cc = countries.get(s["host"])
         if not cc:
             continue
         by_country.setdefault(cc, []).append(s)
@@ -375,6 +378,10 @@ def main():
                 name = "%s %s%s — Auto" % (flag(cc), country_name, suffix)
                 configs.append(build_config(name, chunk, profile_idx))
                 profile_idx += 1
+
+    # Отдельный пользовательский сервер в самом низу подписки.
+    if manual_servers:
+        configs.append(build_config("🏳️ Russia", manual_servers, profile_idx))
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(configs, f, ensure_ascii=False, indent=2)
