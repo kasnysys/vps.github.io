@@ -398,6 +398,10 @@ def main():
         configs.append(build_config(profile_name, manual_by_country[cc], profile_idx))
         profile_idx += 1
 
+    # Единая нумерация всех профилей подписки.
+    for profile_number, config in enumerate(configs, start=1):
+        config["remarks"] = "Palas Vpn %d — Auto" % profile_number
+
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(configs, f, ensure_ascii=False, indent=2)
         f.write("\n")
