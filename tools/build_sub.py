@@ -18,7 +18,7 @@ SOURCES = [
     "https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/mix",
 ]
 
-PER_COUNTRY = 20       # серверов из каждой страны
+PER_COUNTRY = 10       # максимум серверов в одном профиле страны
 MIN_PER_COUNTRY = 1    # показывать страну, если найден хотя бы один сервер
 ALLOWED_COUNTRIES = {"BR", "FR", "HK", "RU", "SG", "SE", "US"}
 PROBE_URL = "https://www.google.com/generate_204"
@@ -295,13 +295,24 @@ def main():
     all_servers = []
     for cc in sorted(countries, key=lambda c: COUNTRY_NAMES.get(c, c)):
         all_servers.extend(countries[cc][:PER_COUNTRY])
-    configs.append(build_config("🌍 Авто — лучший сервер", all_servers, 0))
+    configs.append(build_config("🌍 Auto — Best Server", all_servers, 0))
 
-    # отдельные профили по странам
+    # Профили стран: до 10 серверов в каждом. Если серверов больше 10,
+    # создаём части с тем же названием и номером: France 1, France 2 и т.д.
     if PER_COUNTRY_PROFILES:
-        for n, cc in enumerate(sorted(countries, key=lambda c: COUNTRY_NAMES.get(c, c)), start=1):
-            name = "%s %s — авто" % (flag(cc), COUNTRY_NAMES.get(cc, cc))
-            configs.append(build_config(name, countries[cc][:PER_COUNTRY], n))
+        profile_idx = 1
+        for cc in sorted(countries, key=lambda c: COUNTRY_NAMES.get(c, c)):
+            country_servers = countries[cc]
+            chunks = [
+                country_servers[i:i + PER_COUNTRY]
+                for i in range(0, len(country_servers), PER_COUNTRY)
+            ]
+            for part_idx, chunk in enumerate(chunks, start=1):
+                country_name = COUNTRY_NAMES.get(cc, cc)
+                suffix = (" %d" % part_idx) if len(chunks) > 1 else ""
+                name = "%s %s%s — Auto" % (flag(cc), country_name, suffix)
+                configs.append(build_config(name, chunk, profile_idx))
+                profile_idx += 1
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(configs, f, ensure_ascii=False, indent=2)
@@ -310,7 +321,7 @@ def main():
     print("allowed countries:", ", ".join(sorted(countries)))
     print("profiles: %d, servers in auto: %d" % (len(configs), len(all_servers)))
     for c in configs[1:]:
-        print("  ", c["remarks"], "-", len(c["outbounds"]) - 2, "серверов")
+        print("  ", c["remarks"], "-", len(c["outbounds"]) - 2, "servers")
 
 
 if __name__ == "__main__":
