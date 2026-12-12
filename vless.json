@@ -82,6 +82,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "E6Y9lNizCXo8tJ6EXwLYQIjyIwmxIs4foyRlY2MgkjA",
@@ -89,7 +90,6 @@
             "show": false,
             "shortId": "59ccabb0a1483c4b"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -111,6 +111,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "v3EwzA9RIIh5Ndxm-gypRY6RCJhOpQ-2WO7KaH8nsC8",
@@ -118,7 +119,6 @@
             "show": false,
             "shortId": "eab26c4a32"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -140,6 +140,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "ZnlCl_Jc2dV5-KK_ymmMcEDoe5lPyZ-5z_LGMRoiNTU",
@@ -147,7 +148,6 @@
             "show": false,
             "shortId": "b87063a35aaa942e"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -169,6 +169,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
@@ -176,7 +177,6 @@
             "show": false,
             "shortId": "01"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -198,6 +198,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
@@ -205,7 +206,6 @@
             "show": false,
             "shortId": "01"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -227,6 +227,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "bZpzmeWiEJyJQy0W2hHc34Nr6BuFXj1UDd80Cbwh1Fk",
@@ -234,7 +235,6 @@
             "show": false,
             "shortId": "ff776ff77be48b88"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -256,6 +256,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "PaQb6LRErhK7aFR5SCK205gr5fxCtYRUJSBGCXOs51o",
@@ -263,7 +264,6 @@
             "show": false,
             "shortId": "1ef51449"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -285,6 +285,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "HqaQdD7buKSTfjnVRkurgqFEeP-C8q7HlXk5iMpanyY",
@@ -292,7 +293,6 @@
             "show": false,
             "shortId": "77da2204487a7e19"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -314,6 +314,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "HJyqV1zGKZdejNpPvIy_3C3fB7OcVbynjk76p6tuNwg",
@@ -321,7 +322,6 @@
             "show": false,
             "shortId": "e7f0663d899bb67f"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -343,6 +343,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
@@ -350,7 +351,6 @@
             "show": false,
             "shortId": "123abcdf"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -372,6 +372,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "7LSzvilTVKGMtBDuKGeMrLtlhY7tQf5YcG566dEgO0I",
@@ -379,7 +380,6 @@
             "show": false,
             "shortId": "b390e0a721d242b0"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -401,6 +401,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "rOpxQtWuTqa7X24oanKYJflfcfPvFOAiGD2ZKNHqBnE",
@@ -408,7 +409,6 @@
             "show": false,
             "shortId": "0e5990222686a55e"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -430,6 +430,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "nf9eFC0yVVO-peA-wmZ1EEIwAaSstK2JN3tJV0WNJQE",
@@ -437,7 +438,6 @@
             "show": false,
             "shortId": "8c994df3c4e175a4"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -459,6 +459,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "d_pn_DMaIxhCkNh80h0Mc7nP94hrlN--I8liOIREDxE",
@@ -466,7 +467,6 @@
             "show": false,
             "shortId": "e8daed2d"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -488,13 +488,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "DtOZ39u6MyQMG96tl13-M7-HeaqQzW2RLBVPk9py-Vg",
             "serverName": "dash.cloudflare.com",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -516,6 +516,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "AE81BrwMc8-kwGEIA1LhzaL03er0Qwt2V-fFy76F5jQ",
@@ -523,7 +524,6 @@
             "show": false,
             "shortId": "ca4aedd4"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -545,6 +545,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "-Ngz1wsLiTc5fP1MdkFMS2oor1jRoFLAYD8oOgybGFw",
@@ -552,7 +553,6 @@
             "show": false,
             "shortId": "e6d2c443d8f7702a"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -574,6 +574,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "zr8_rtHm86s_G1gfRwNtunStGngYZSdYkA3PyBFXpDg",
@@ -581,7 +582,6 @@
             "show": false,
             "shortId": "28047c78b3f5ee2c"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -603,6 +603,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "BF9aCRIeWaFADnCRCeEKsX1SSRaqAPrXttdD9eFCl0k",
@@ -610,7 +611,6 @@
             "show": false,
             "shortId": "96b6483bfb4ac526"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -632,6 +632,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "Z41OxiwFrf0VAEv7_qXoEMKSmLJPjEPPJzXpP1s6gGk",
@@ -639,7 +640,6 @@
             "show": false,
             "shortId": "977a84fa5512be5a"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -661,6 +661,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "zii4nGNapnFKL6SN8GzWNqFlElBvUCUFUThEP0kFH04",
@@ -668,7 +669,6 @@
             "show": false,
             "shortId": "c6ef72e4635d15a5"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -690,6 +690,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "dvue8xDyKMWNJELyMBrEYLy5SezehG_FOtDrDl-bVGQ",
@@ -697,7 +698,6 @@
             "show": false,
             "shortId": "9473acb8aaf08627"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -719,6 +719,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "RRawEiil652RhrCcf0Oq94mBii7I21eN3YyOo34NrTY",
@@ -726,7 +727,6 @@
             "show": false,
             "shortId": "47e4cb670b4e547d"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -748,6 +748,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "_qSbW4JL4Ffqvj25vX-6a2ul9Qlj6PBdlF0ghsf_0RQ",
@@ -755,7 +756,6 @@
             "show": false,
             "shortId": "a9dc98a7dc87a7dc"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -777,6 +777,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "IZ9HnoNBZDB0e15eA-_Ve7N6nuilZ_vR-4RzMcSgBV0",
@@ -784,7 +785,6 @@
             "show": false,
             "shortId": "4c9499e6fc251e0c"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -806,6 +806,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
@@ -813,7 +814,6 @@
             "show": false,
             "shortId": "6ba85179e30d4fc2"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -835,13 +835,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "miAzzpf234iyPJChEahIpLp_VPl9ACPDbJ5ByzRzigI",
             "serverName": "smart-api02.burevestnik.io",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -863,6 +863,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "aySWi4vGm4__zU_RFNtym1AyjtfY0AX9WoigfVG7hWA",
@@ -870,7 +871,6 @@
             "show": false,
             "shortId": "6c183039c8fe2676"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -892,6 +892,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "SHIYN7zN9aFVxwKK-bIvDbhUgtHvlBhDi1qSl2sWwRw",
@@ -899,7 +900,6 @@
             "show": false,
             "shortId": "e7"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -921,6 +921,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "lJBsn9ndieTIUBzXkJUhf6O0OE8pm29_z1fUtARwL0s",
@@ -928,7 +929,6 @@
             "show": false,
             "shortId": "937255313d6ce673"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -950,6 +950,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "lJBsn9ndieTIUBzXkJUhf6O0OE8pm29_z1fUtARwL0s",
@@ -957,7 +958,6 @@
             "show": false,
             "shortId": "937255313d6ce673"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -979,6 +979,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "random",
             "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
@@ -986,7 +987,6 @@
             "show": false,
             "shortId": "d4b7e8c1a9f2b3e5"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1008,6 +1008,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "mXQudYHNu0pebcdk1_qn-UgcmwhjaV7y9UrYu3HX7Rg",
@@ -1015,7 +1016,6 @@
             "show": false,
             "shortId": "0123456789abcdef"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1037,6 +1037,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "pIkxGlcFFawk7e0T-2VcdFXOc9LsjoBhl47vl8EuRgg",
@@ -1044,7 +1045,6 @@
             "show": false,
             "shortId": "36151c48e28cfb65"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1066,6 +1066,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "6XmXX1QXGodmtqU37Zx9CDHnCnPtonRdq8ieLmt__g4",
@@ -1073,7 +1074,6 @@
             "show": false,
             "shortId": "38d72071"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1095,6 +1095,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "3ZKNZEktRaPxt-XoWmx68EGsFwglnICVkvIl96973iA",
@@ -1102,7 +1103,6 @@
             "show": false,
             "shortId": "4014ce9b0d82ad9d"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1124,6 +1124,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "x8aCD8cJtkDvAjcRrcMG05MNiwh11LaKg70KIRvfN0g",
@@ -1131,7 +1132,6 @@
             "show": false,
             "shortId": "819a87bf1651bf44"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1153,6 +1153,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "-O8QFkqeMAc6TzQp6eY1s38my_8jhBd7HDHxNki6QlY",
@@ -1160,7 +1161,6 @@
             "show": false,
             "shortId": "7f7f"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1182,6 +1182,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "cwWhNuekusD1iPZZ--7G891dU9PCacxyCYwsZxOApHA",
@@ -1189,7 +1190,6 @@
             "show": false,
             "shortId": "b2efed6d157e7bb0"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1211,6 +1211,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "mjWmmSvs0D3V3130FT7MVbRs94pPuWXR7ffaQ_3A4kU",
@@ -1218,7 +1219,6 @@
             "show": false,
             "shortId": "f96b3b17a0f5b1fe"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1240,6 +1240,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "0D-2QEVYRsETU6kMLm5O89Y01P8hiXqCaaOGxvzyeD4",
@@ -1247,7 +1248,6 @@
             "show": false,
             "shortId": "75f8e8aa8cebf3d9"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1269,6 +1269,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "pU7ElcbPMVObHoWqGThioVD4i5ux_phWFwElN97aDSQ",
@@ -1276,7 +1277,6 @@
             "show": false,
             "shortId": "0f4dacf89993e21f"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1298,6 +1298,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "NpgXDQ6jl_HGPdHAHFeiBl5Ym7bywxmw_EYovmFjVQs",
@@ -1305,7 +1306,6 @@
             "show": false,
             "shortId": "9b98825681aba023"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1327,6 +1327,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "u9_Ta0DYmqruY94DwuZv4g_gnvY1xGMF1iT1SdV3cT8",
@@ -1334,7 +1335,6 @@
             "show": false,
             "shortId": "d3a09fd1"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1356,6 +1356,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
@@ -1363,7 +1364,6 @@
             "show": false,
             "shortId": "d4b7e8c1a9f2b3e5"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1385,6 +1385,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
@@ -1392,7 +1393,6 @@
             "show": false,
             "shortId": "d4b7e8c1a9f2b3e5"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1414,6 +1414,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "H5CXI4RvEWW0TFPvFrnF1iX-05Y57ZYMMngjmkMfv24",
@@ -1421,7 +1422,6 @@
             "show": false,
             "shortId": "711ad7f475c35e5e"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1443,6 +1443,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "H5CXI4RvEWW0TFPvFrnF1iX-05Y57ZYMMngjmkMfv24",
@@ -1450,7 +1451,6 @@
             "show": false,
             "shortId": "711ad7f475c35e5e"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1472,6 +1472,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "0MrhgrveImRyxFaC9Q11Mm4-oN38uFlFFt4UnmGrxRo",
@@ -1479,7 +1480,6 @@
             "show": false,
             "shortId": "041a595c72d82db0"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1501,6 +1501,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "kRwY2AAdT6SH4FKFQb-UhnJbyddqbdluKy1xaYPatD8",
@@ -1508,7 +1509,6 @@
             "show": false,
             "shortId": "b9f8f9772217538f"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1530,6 +1530,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "6FI4VM9WlQEGVjyCvLDQLz1jOkrzzhtfGl9eQTBn6HU",
@@ -1537,7 +1538,6 @@
             "show": false,
             "shortId": "f8d0271b4b5f9efc"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1559,6 +1559,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg",
@@ -1566,7 +1567,6 @@
             "show": false,
             "shortId": "c39cc7310a"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1588,6 +1588,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY",
@@ -1595,7 +1596,6 @@
             "show": false,
             "shortId": "446efed1ff571486"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1617,6 +1617,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "ALT8hIGeZEhi0sQFbXP_ntBg8Xo-v7i0YCLrqTnBxRk",
@@ -1624,7 +1625,6 @@
             "show": false,
             "shortId": "0990d22f"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1646,13 +1646,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "RWTIBtxJhuppZnWJWtQqYNlAIwHGPJt5m52lLdMLBB0",
             "serverName": "www.amazon.com",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1674,6 +1674,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "WNifT0qNHWrUsvC6cuvej0rzZe6qPijopbmJyRADOF0",
@@ -1681,7 +1682,6 @@
             "show": false,
             "shortId": "f713561d"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1703,13 +1703,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc",
             "serverName": "www.cloudflare.com",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1731,13 +1731,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4",
             "serverName": "melious.ai",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1759,6 +1759,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "wjtEpjV0phpqGgcRiq6B4ReVdJfCxaVW-SHCQVBi4mw",
@@ -1766,7 +1767,6 @@
             "show": false,
             "shortId": "d24288ca"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1788,6 +1788,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "36sTeaLdaAjQQxxzh492XihoPi2YxmttQyncmLuxYHE",
@@ -1795,7 +1796,6 @@
             "show": false,
             "shortId": "169fc2df88419465"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1817,6 +1817,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "ViI3P61PX_g1Qw5isp6C1ZaGqKQO471V9cCEJwHFpE4",
@@ -1824,7 +1825,6 @@
             "show": false,
             "shortId": "8b2730e4eb1313"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -1996,6 +1996,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "E6Y9lNizCXo8tJ6EXwLYQIjyIwmxIs4foyRlY2MgkjA",
@@ -2003,7 +2004,6 @@
             "show": false,
             "shortId": "59ccabb0a1483c4b"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2175,6 +2175,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "v3EwzA9RIIh5Ndxm-gypRY6RCJhOpQ-2WO7KaH8nsC8",
@@ -2182,7 +2183,6 @@
             "show": false,
             "shortId": "eab26c4a32"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2204,6 +2204,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "ZnlCl_Jc2dV5-KK_ymmMcEDoe5lPyZ-5z_LGMRoiNTU",
@@ -2211,7 +2212,6 @@
             "show": false,
             "shortId": "b87063a35aaa942e"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2233,6 +2233,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
@@ -2240,7 +2241,6 @@
             "show": false,
             "shortId": "01"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2262,6 +2262,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
@@ -2269,7 +2270,6 @@
             "show": false,
             "shortId": "01"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2291,6 +2291,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "bZpzmeWiEJyJQy0W2hHc34Nr6BuFXj1UDd80Cbwh1Fk",
@@ -2298,7 +2299,6 @@
             "show": false,
             "shortId": "ff776ff77be48b88"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2320,6 +2320,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "PaQb6LRErhK7aFR5SCK205gr5fxCtYRUJSBGCXOs51o",
@@ -2327,7 +2328,6 @@
             "show": false,
             "shortId": "1ef51449"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2349,6 +2349,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "HqaQdD7buKSTfjnVRkurgqFEeP-C8q7HlXk5iMpanyY",
@@ -2356,7 +2357,6 @@
             "show": false,
             "shortId": "77da2204487a7e19"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2378,6 +2378,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "HJyqV1zGKZdejNpPvIy_3C3fB7OcVbynjk76p6tuNwg",
@@ -2385,7 +2386,6 @@
             "show": false,
             "shortId": "e7f0663d899bb67f"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2407,6 +2407,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
@@ -2414,7 +2415,6 @@
             "show": false,
             "shortId": "123abcdf"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2436,6 +2436,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "7LSzvilTVKGMtBDuKGeMrLtlhY7tQf5YcG566dEgO0I",
@@ -2443,7 +2444,6 @@
             "show": false,
             "shortId": "b390e0a721d242b0"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2615,6 +2615,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "k-TXIgjMubky6NjzIcfENwHNPaR_FlTsufR4Lz1zSAA",
@@ -2622,7 +2623,6 @@
             "show": false,
             "shortId": "144fe914a10b2e"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2644,6 +2644,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "jvJPfOHtnr2sH79qG-rEtJHFbr36_7Ag7ARsUmtSDQo",
@@ -2651,7 +2652,6 @@
             "show": false,
             "shortId": "5030"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2673,6 +2673,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "33zaT3jHXjtynSQ0Ucw9bK92-XH2zolJmuIeZ1XyZB0",
@@ -2680,7 +2681,6 @@
             "show": false,
             "shortId": "e6"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2702,13 +2702,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
             "serverName": "mother-earth.fyi",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2730,13 +2730,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
             "serverName": "mother-earth.fyi",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2758,6 +2758,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "aBNWkd8CVkuimbtzgsDNsIUIENI-PQuKkpUInLncz2o",
@@ -2765,7 +2766,6 @@
             "show": false,
             "shortId": "fdda9806fe5d8584"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2787,6 +2787,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "UKvonm_uE7TSwksQIVQuNYgYwmcidr_g4lDIE2JW_Ag",
@@ -2794,7 +2795,6 @@
             "show": false,
             "shortId": "4868e772d098f0af"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2816,6 +2816,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "zc8xxFUb7t-0Sqa4tORr_uTH4bFKsJjyqqgTLeoGtlY",
@@ -2823,7 +2824,6 @@
             "show": false,
             "shortId": "fcfff30694e4a94b"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2845,6 +2845,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w",
@@ -2852,7 +2853,6 @@
             "show": false,
             "shortId": "81aa48dc17a132ee"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -2874,6 +2874,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "W-zf_ncm9sYALF5EqvUsxqTkYGdAw-tQczT2SqwVMGE",
@@ -2881,7 +2882,6 @@
             "show": false,
             "shortId": "ff776ff77be48b88"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3053,6 +3053,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "rOpxQtWuTqa7X24oanKYJflfcfPvFOAiGD2ZKNHqBnE",
@@ -3060,7 +3061,6 @@
             "show": false,
             "shortId": "0e5990222686a55e"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3082,6 +3082,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "nf9eFC0yVVO-peA-wmZ1EEIwAaSstK2JN3tJV0WNJQE",
@@ -3089,7 +3090,6 @@
             "show": false,
             "shortId": "8c994df3c4e175a4"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3111,6 +3111,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "d_pn_DMaIxhCkNh80h0Mc7nP94hrlN--I8liOIREDxE",
@@ -3118,7 +3119,6 @@
             "show": false,
             "shortId": "e8daed2d"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3140,13 +3140,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "DtOZ39u6MyQMG96tl13-M7-HeaqQzW2RLBVPk9py-Vg",
             "serverName": "dash.cloudflare.com",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3168,6 +3168,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "AE81BrwMc8-kwGEIA1LhzaL03er0Qwt2V-fFy76F5jQ",
@@ -3175,7 +3176,6 @@
             "show": false,
             "shortId": "ca4aedd4"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3197,6 +3197,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "-Ngz1wsLiTc5fP1MdkFMS2oor1jRoFLAYD8oOgybGFw",
@@ -3204,7 +3205,6 @@
             "show": false,
             "shortId": "e6d2c443d8f7702a"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3226,6 +3226,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "zr8_rtHm86s_G1gfRwNtunStGngYZSdYkA3PyBFXpDg",
@@ -3233,7 +3234,6 @@
             "show": false,
             "shortId": "28047c78b3f5ee2c"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3255,6 +3255,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "BF9aCRIeWaFADnCRCeEKsX1SSRaqAPrXttdD9eFCl0k",
@@ -3262,7 +3263,6 @@
             "show": false,
             "shortId": "96b6483bfb4ac526"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3284,6 +3284,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "Z41OxiwFrf0VAEv7_qXoEMKSmLJPjEPPJzXpP1s6gGk",
@@ -3291,7 +3292,6 @@
             "show": false,
             "shortId": "977a84fa5512be5a"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3313,6 +3313,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "zii4nGNapnFKL6SN8GzWNqFlElBvUCUFUThEP0kFH04",
@@ -3320,7 +3321,6 @@
             "show": false,
             "shortId": "c6ef72e4635d15a5"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3492,6 +3492,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "zii4nGNapnFKL6SN8GzWNqFlElBvUCUFUThEP0kFH04",
@@ -3499,7 +3500,6 @@
             "show": false,
             "shortId": "c6ef72e4635d15a5"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3521,13 +3521,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "fSVnXtIce23KOtqQjDuwRkNCM3mvWlva7bPNMfODv04",
             "serverName": "www.paypal.com",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3699,6 +3699,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "dvue8xDyKMWNJELyMBrEYLy5SezehG_FOtDrDl-bVGQ",
@@ -3706,7 +3707,6 @@
             "show": false,
             "shortId": "9473acb8aaf08627"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3728,6 +3728,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "RRawEiil652RhrCcf0Oq94mBii7I21eN3YyOo34NrTY",
@@ -3735,7 +3736,6 @@
             "show": false,
             "shortId": "47e4cb670b4e547d"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3757,6 +3757,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "_qSbW4JL4Ffqvj25vX-6a2ul9Qlj6PBdlF0ghsf_0RQ",
@@ -3764,7 +3765,6 @@
             "show": false,
             "shortId": "a9dc98a7dc87a7dc"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3786,6 +3786,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "IZ9HnoNBZDB0e15eA-_Ve7N6nuilZ_vR-4RzMcSgBV0",
@@ -3793,7 +3794,6 @@
             "show": false,
             "shortId": "4c9499e6fc251e0c"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3815,6 +3815,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
@@ -3822,7 +3823,6 @@
             "show": false,
             "shortId": "6ba85179e30d4fc2"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3844,13 +3844,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "miAzzpf234iyPJChEahIpLp_VPl9ACPDbJ5ByzRzigI",
             "serverName": "smart-api02.burevestnik.io",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3872,6 +3872,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "aySWi4vGm4__zU_RFNtym1AyjtfY0AX9WoigfVG7hWA",
@@ -3879,7 +3880,6 @@
             "show": false,
             "shortId": "6c183039c8fe2676"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3901,6 +3901,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "SHIYN7zN9aFVxwKK-bIvDbhUgtHvlBhDi1qSl2sWwRw",
@@ -3908,7 +3909,6 @@
             "show": false,
             "shortId": "e7"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3930,6 +3930,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "lJBsn9ndieTIUBzXkJUhf6O0OE8pm29_z1fUtARwL0s",
@@ -3937,7 +3938,6 @@
             "show": false,
             "shortId": "937255313d6ce673"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -3959,6 +3959,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "lJBsn9ndieTIUBzXkJUhf6O0OE8pm29_z1fUtARwL0s",
@@ -3966,7 +3967,6 @@
             "show": false,
             "shortId": "937255313d6ce673"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4138,6 +4138,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "lJBsn9ndieTIUBzXkJUhf6O0OE8pm29_z1fUtARwL0s",
@@ -4145,7 +4146,6 @@
             "show": false,
             "shortId": "937255313d6ce673"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4167,6 +4167,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "5ygCWXb78QD_GC07Ena8p0coHAaVSHasncE8v5bCG0U",
@@ -4174,7 +4175,6 @@
             "show": false,
             "shortId": "aeecbe07"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4196,6 +4196,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "8Wm7HmrEFFmPb1YBujIdnoV2ebynl1wBMJp_v2oiwiM",
@@ -4203,7 +4204,6 @@
             "show": false,
             "shortId": "ce680883ad484149"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4225,13 +4225,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "MSHKV2n0D01xQkXUY64I1gSraEVZb1GH8YPF9tF55kQ",
             "serverName": "api-maps.yandex.ru",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4253,13 +4253,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "miAzzpf234iyPJChEahIpLp_VPl9ACPDbJ5ByzRzigI",
             "serverName": "smart-api02.burevestnik.io",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4281,6 +4281,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "_LgAz-bBWD_29-D-EUSTAoVT9nQaS0VPLMHScBJrnlo",
@@ -4288,7 +4289,6 @@
             "show": false,
             "shortId": "9141cf074f5a8f54"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4310,13 +4310,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "102QGNfisDfTEw5BcC0u61i6mY6UFcZ2qCMJzNxDtXc",
             "serverName": "roshia.anime-together.club",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4338,13 +4338,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
             "serverName": "apple.com",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4366,6 +4366,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "oJpmeGMTN9jhcq4ORR_gtU5_8WyfMsCCWE3Wq3x9JQ4",
@@ -4373,7 +4374,6 @@
             "show": false,
             "shortId": "9cb9497322"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4395,6 +4395,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "htINA4Zb6S3P27PI8IJDwIm9FvB9ooasZY7sKLFdmRY",
@@ -4402,7 +4403,6 @@
             "show": false,
             "shortId": "4d5a8177213c0979"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4574,6 +4574,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "random",
             "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
@@ -4581,7 +4582,6 @@
             "show": false,
             "shortId": "d4b7e8c1a9f2b3e5"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4603,6 +4603,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "mXQudYHNu0pebcdk1_qn-UgcmwhjaV7y9UrYu3HX7Rg",
@@ -4610,7 +4611,6 @@
             "show": false,
             "shortId": "0123456789abcdef"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4632,6 +4632,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "pIkxGlcFFawk7e0T-2VcdFXOc9LsjoBhl47vl8EuRgg",
@@ -4639,7 +4640,6 @@
             "show": false,
             "shortId": "36151c48e28cfb65"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4661,6 +4661,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "6XmXX1QXGodmtqU37Zx9CDHnCnPtonRdq8ieLmt__g4",
@@ -4668,7 +4669,6 @@
             "show": false,
             "shortId": "38d72071"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4690,6 +4690,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "3ZKNZEktRaPxt-XoWmx68EGsFwglnICVkvIl96973iA",
@@ -4697,7 +4698,6 @@
             "show": false,
             "shortId": "4014ce9b0d82ad9d"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4719,6 +4719,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "x8aCD8cJtkDvAjcRrcMG05MNiwh11LaKg70KIRvfN0g",
@@ -4726,7 +4727,6 @@
             "show": false,
             "shortId": "819a87bf1651bf44"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4748,6 +4748,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "-O8QFkqeMAc6TzQp6eY1s38my_8jhBd7HDHxNki6QlY",
@@ -4755,7 +4756,6 @@
             "show": false,
             "shortId": "7f7f"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4777,6 +4777,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "cwWhNuekusD1iPZZ--7G891dU9PCacxyCYwsZxOApHA",
@@ -4784,7 +4785,6 @@
             "show": false,
             "shortId": "b2efed6d157e7bb0"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4806,6 +4806,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "mjWmmSvs0D3V3130FT7MVbRs94pPuWXR7ffaQ_3A4kU",
@@ -4813,7 +4814,6 @@
             "show": false,
             "shortId": "f96b3b17a0f5b1fe"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -4835,6 +4835,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "0D-2QEVYRsETU6kMLm5O89Y01P8hiXqCaaOGxvzyeD4",
@@ -4842,7 +4843,6 @@
             "show": false,
             "shortId": "75f8e8aa8cebf3d9"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5014,6 +5014,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "fWP9KP0Wscz-lyLv3xq36KCSM6vdVtvG2zWu66wHZVs",
@@ -5021,7 +5022,6 @@
             "show": false,
             "shortId": "147ee475565ba91c"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5043,6 +5043,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "GvvkY8xYb9QjvwvzYq_uNC4tOGd0DCxRnz6770-xgkI",
@@ -5050,7 +5051,6 @@
             "show": false,
             "shortId": "6ba85179e30d4fc2"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5072,6 +5072,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "safari",
             "publicKey": "ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM",
@@ -5079,7 +5080,6 @@
             "show": false,
             "shortId": "f85930b7b7fd1b57"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5251,6 +5251,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "pU7ElcbPMVObHoWqGThioVD4i5ux_phWFwElN97aDSQ",
@@ -5258,7 +5259,6 @@
             "show": false,
             "shortId": "0f4dacf89993e21f"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5280,6 +5280,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "NpgXDQ6jl_HGPdHAHFeiBl5Ym7bywxmw_EYovmFjVQs",
@@ -5287,7 +5288,6 @@
             "show": false,
             "shortId": "9b98825681aba023"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5309,6 +5309,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "u9_Ta0DYmqruY94DwuZv4g_gnvY1xGMF1iT1SdV3cT8",
@@ -5316,7 +5317,6 @@
             "show": false,
             "shortId": "d3a09fd1"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5338,6 +5338,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
@@ -5345,7 +5346,6 @@
             "show": false,
             "shortId": "d4b7e8c1a9f2b3e5"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5367,6 +5367,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
@@ -5374,7 +5375,6 @@
             "show": false,
             "shortId": "d4b7e8c1a9f2b3e5"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5396,6 +5396,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "H5CXI4RvEWW0TFPvFrnF1iX-05Y57ZYMMngjmkMfv24",
@@ -5403,7 +5404,6 @@
             "show": false,
             "shortId": "711ad7f475c35e5e"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5425,6 +5425,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "H5CXI4RvEWW0TFPvFrnF1iX-05Y57ZYMMngjmkMfv24",
@@ -5432,7 +5433,6 @@
             "show": false,
             "shortId": "711ad7f475c35e5e"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5454,6 +5454,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "0MrhgrveImRyxFaC9Q11Mm4-oN38uFlFFt4UnmGrxRo",
@@ -5461,7 +5462,6 @@
             "show": false,
             "shortId": "041a595c72d82db0"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5483,6 +5483,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "kRwY2AAdT6SH4FKFQb-UhnJbyddqbdluKy1xaYPatD8",
@@ -5490,7 +5491,6 @@
             "show": false,
             "shortId": "b9f8f9772217538f"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5512,6 +5512,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "6FI4VM9WlQEGVjyCvLDQLz1jOkrzzhtfGl9eQTBn6HU",
@@ -5519,7 +5520,6 @@
             "show": false,
             "shortId": "f8d0271b4b5f9efc"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5691,6 +5691,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "UAsWDaUPLWQszABVQZP4REXqUilr7ML7cuy0jE1ZvT8",
@@ -5698,7 +5699,6 @@
             "show": false,
             "shortId": "a712c20c9ae9fc24"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5720,6 +5720,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "6VMgXXhZdJCiOG05EyK_zTHh00kpFGrZJeZIEPgqhjY",
@@ -5727,7 +5728,6 @@
             "show": false,
             "shortId": "1c3e8241a8743df9"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5749,6 +5749,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "fEhncEschVKaOwFN1EEOabwKqc-zaq_3MdHoxYNJim8",
@@ -5756,7 +5757,6 @@
             "show": false,
             "shortId": "441f606393768ae4"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5778,6 +5778,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "BIy6H-jndn24Ukyw83ML8LDB1HL8WLJmfCADEy8lzVs",
@@ -5785,7 +5786,6 @@
             "show": false,
             "shortId": "c6f97313"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5807,6 +5807,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "firefox",
             "publicKey": "4HizFUAIvYp3wzM4p1_VcbhLWsRVHzG53XZG4f7oWiY",
@@ -5814,7 +5815,6 @@
             "show": false,
             "shortId": "b21f41e79ecbac55"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -5986,6 +5986,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg",
@@ -5993,7 +5994,6 @@
             "show": false,
             "shortId": "c39cc7310a"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6015,6 +6015,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY",
@@ -6022,7 +6023,6 @@
             "show": false,
             "shortId": "446efed1ff571486"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6044,6 +6044,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "ALT8hIGeZEhi0sQFbXP_ntBg8Xo-v7i0YCLrqTnBxRk",
@@ -6051,7 +6052,6 @@
             "show": false,
             "shortId": "0990d22f"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6073,13 +6073,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "RWTIBtxJhuppZnWJWtQqYNlAIwHGPJt5m52lLdMLBB0",
             "serverName": "www.amazon.com",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6101,6 +6101,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "WNifT0qNHWrUsvC6cuvej0rzZe6qPijopbmJyRADOF0",
@@ -6108,7 +6109,6 @@
             "show": false,
             "shortId": "f713561d"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6130,13 +6130,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc",
             "serverName": "www.cloudflare.com",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6158,13 +6158,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4",
             "serverName": "melious.ai",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6186,6 +6186,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "wjtEpjV0phpqGgcRiq6B4ReVdJfCxaVW-SHCQVBi4mw",
@@ -6193,7 +6194,6 @@
             "show": false,
             "shortId": "d24288ca"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6215,6 +6215,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "36sTeaLdaAjQQxxzh492XihoPi2YxmttQyncmLuxYHE",
@@ -6222,7 +6223,6 @@
             "show": false,
             "shortId": "169fc2df88419465"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6244,6 +6244,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "ViI3P61PX_g1Qw5isp6C1ZaGqKQO471V9cCEJwHFpE4",
@@ -6251,7 +6252,6 @@
             "show": false,
             "shortId": "8b2730e4eb1313"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6423,13 +6423,13 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno",
             "serverName": "aws.amazon.com",
             "show": false
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6451,6 +6451,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "xPnpkXu5qfwIArlHKvJsqKJnGdGbJK1tT2GzWMyLohA",
@@ -6458,7 +6459,6 @@
             "show": false,
             "shortId": "9c56fddf237e8eaf"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6480,6 +6480,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To",
@@ -6487,7 +6488,6 @@
             "show": false,
             "shortId": "a3a578ab"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6509,6 +6509,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "u42o3SnK9nE0nEUNd1JREM03dsT7N_c-m2rECXFCCHg",
@@ -6516,7 +6517,6 @@
             "show": false,
             "shortId": "ed87fb8386bbbbe5"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6538,6 +6538,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "XzzXkUSriypVW2uJqErAsFyKqDpx3iPk2RnJ_AfaHmc",
@@ -6545,7 +6546,6 @@
             "show": false,
             "shortId": "e657110f8183"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6567,6 +6567,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "q49v36UVMNsNION3nn-cQU6_8VwgM_psm1s5z7XVaWc",
@@ -6574,7 +6575,6 @@
             "show": false,
             "shortId": "e6052385636f0700"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6596,6 +6596,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "DCbnS4mIPc1W2-wI0MGHhykwzf2nVuZvBadErSE6MxU",
@@ -6603,7 +6604,6 @@
             "show": false,
             "shortId": "a1b2c3d4"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6625,6 +6625,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "OMw1bo_JwLG61eycCxczLlK4BUViVp4SHcD8eh2Aol4",
@@ -6632,7 +6633,6 @@
             "show": false,
             "shortId": "4ef4b7e137b38248"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6654,6 +6654,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
@@ -6661,7 +6662,6 @@
             "show": false,
             "shortId": "01"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
@@ -6683,6 +6683,7 @@
         },
         "streamSettings": {
           "network": "tcp",
+          "security": "reality",
           "realitySettings": {
             "fingerprint": "chrome",
             "publicKey": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
@@ -6690,7 +6691,6 @@
             "show": false,
             "shortId": "01"
           },
-          "security": "reality",
           "tcpSettings": {
             "header": {
               "type": "none"
