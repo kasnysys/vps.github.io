@@ -18,9 +18,11 @@ SOURCES = [
     "https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/mix",
 ]
 
-PER_COUNTRY = 20       # серверов из каждой страны
-MIN_PER_COUNTRY = 3    # меньше — страну не берём
-PROBE_URL = "https://www.google.com/generate_204"
+PER_COUNTRY = 10       # максимум серверов в одном профиле страны
+MAX_PROFILES_PER_COUNTRY = 2  # не больше двух профилей на страну
+MIN_PER_COUNTRY = 1    # показывать страну, если найден хотя бы один сервер
+ALLOWED_COUNTRIES = {"BR", "FR", "HK", "RU", "SG", "SE", "US"}
+PROBE_URL = "https://www.gstatic.com/generate_204"
 # Xray пингует серверы один раз при старте и затем спит сутки.
 # Пока замеры не обновятся, leastPing возвращает тот же самый outbound —
 # то есть клиент «залипает» на первом рабочем сервере и не прыгает по другим.
@@ -137,32 +139,53 @@ def collect():
 
 
 def geo(ips):
-    found = {}
+    """Accept an IP country only when two independent GeoIP providers agree."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    primary = {}
     chunk = 100
     for i in range(0, len(ips), chunk):
         part = ips[i:i + chunk]
-        payload = [{"query": ip, "fields": "query,countryCode"} for ip in part]
+        payload = [{"query": ip, "fields": "query,status,countryCode"} for ip in part]
         res = None
         for attempt in range(3):
             try:
                 res = post_json("http://ip-api.com/batch", payload)
                 if not isinstance(res, list):
                     res = None
-                    raise RuntimeError("unexpected answer")
+                    raise RuntimeError("unexpected ip-api answer")
                 break
             except Exception as e:
-                print("geo retry %d/3: %s" % (attempt + 1, e))
-                time.sleep(8)
-        if not res:
-            continue
-        for item in res:
-            cc = item.get("countryCode")
-            if cc:
-                found[item["query"]] = cc
-        print("geo:", len(found), "/", len(ips))
-        time.sleep(6)
-    return found
+                print("ip-api retry %d/3: %s" % (attempt + 1, e))
+                time.sleep(5)
+        if res:
+            for item in res:
+                if item.get("status") == "success" and item.get("countryCode"):
+                    primary[item["query"]] = item["countryCode"]
+        print("ip-api:", len(primary), "/", len(ips))
+        time.sleep(2)
 
+    def verify(ip):
+        try:
+            data = json.loads(get("https://ipwho.is/" + urllib.parse.quote(ip), timeout=15, attempts=1))
+            if data.get("success") and data.get("country_code"):
+                return ip, data["country_code"]
+        except Exception as e:
+            print("ipwho verification failed for", ip, e)
+        return ip, None
+
+    verified = {}
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        futures = [pool.submit(verify, ip) for ip in primary]
+        for future in as_completed(futures):
+            ip, second = future.result()
+            first = primary.get(ip)
+            if first and second and first == second:
+                verified[ip] = first
+            else:
+                print("geo rejected:", ip, "ip-api=", first, "ipwho.is=", second)
+    print("geo confirmed by both providers:", len(verified), "/", len(ips))
+    return verified
 
 def flag(cc):
     if not re.match(r"^[A-Z]{2}$", cc):
@@ -280,9 +303,13 @@ def main():
             continue
         by_country.setdefault(cc, []).append(s)
 
-    countries = {cc: arr for cc, arr in by_country.items() if len(arr) >= MIN_PER_COUNTRY}
+    # Жёсткая фильтрация: никакие другие страны не попадут в JSON.
+    countries = {
+        cc: arr for cc, arr in by_country.items()
+        if cc in ALLOWED_COUNTRIES and len(arr) >= MIN_PER_COUNTRY
+    }
     if not countries:
-        raise SystemExit("no country with enough servers, keeping old file")
+        raise SystemExit("no allowed-country servers found; keeping previous vless.json")
 
     configs = []
 
@@ -290,21 +317,35 @@ def main():
     all_servers = []
     for cc in sorted(countries, key=lambda c: COUNTRY_NAMES.get(c, c)):
         all_servers.extend(countries[cc][:PER_COUNTRY])
-    configs.append(build_config("🌍 Авто — лучший сервер", all_servers, 0))
+    configs.append(build_config("🌍 Auto — Best Server", all_servers, 0))
 
-    # отдельные профили по странам
+    # Профили стран: до 10 серверов в каждом. Если серверов больше 10,
+    # создаём части с тем же названием и номером: France 1, France 2 и т.д.
     if PER_COUNTRY_PROFILES:
-        for n, cc in enumerate(sorted(countries, key=lambda c: COUNTRY_NAMES.get(c, c)), start=1):
-            name = "%s %s — авто" % (flag(cc), COUNTRY_NAMES.get(cc, cc))
-            configs.append(build_config(name, countries[cc][:PER_COUNTRY], n))
+        profile_idx = 1
+        for cc in sorted(countries, key=lambda c: COUNTRY_NAMES.get(c, c)):
+            country_servers = countries[cc]
+            # Не более двух профилей (до 20 серверов) на страну.
+            limited_servers = country_servers[:PER_COUNTRY * MAX_PROFILES_PER_COUNTRY]
+            chunks = [
+                limited_servers[i:i + PER_COUNTRY]
+                for i in range(0, len(limited_servers), PER_COUNTRY)
+            ]
+            for part_idx, chunk in enumerate(chunks, start=1):
+                country_name = COUNTRY_NAMES.get(cc, cc)
+                suffix = (" %d" % part_idx) if len(chunks) > 1 else ""
+                name = "%s %s%s — Auto" % (flag(cc), country_name, suffix)
+                configs.append(build_config(name, chunk, profile_idx))
+                profile_idx += 1
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(configs, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
+    print("allowed countries:", ", ".join(sorted(countries)))
     print("profiles: %d, servers in auto: %d" % (len(configs), len(all_servers)))
     for c in configs[1:]:
-        print("  ", c["remarks"], "-", len(c["outbounds"]) - 2, "серверов")
+        print("  ", c["remarks"], "-", len(c["outbounds"]) - 2, "servers")
 
 
 if __name__ == "__main__":
