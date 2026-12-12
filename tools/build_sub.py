@@ -19,7 +19,8 @@ SOURCES = [
 ]
 
 PER_COUNTRY = 20       # серверов из каждой страны
-MIN_PER_COUNTRY = 3    # меньше — страну не берём
+MIN_PER_COUNTRY = 1    # показывать страну, если найден хотя бы один сервер
+ALLOWED_COUNTRIES = {"BR", "FR", "HK", "RU", "SG", "SE", "US"}
 PROBE_URL = "https://www.google.com/generate_204"
 # Xray пингует серверы один раз при старте и затем спит сутки.
 # Пока замеры не обновятся, leastPing возвращает тот же самый outbound —
@@ -286,7 +287,7 @@ def main():
         if cc in ALLOWED_COUNTRIES and len(arr) >= MIN_PER_COUNTRY
     }
     if not countries:
-        raise SystemExit("no country with enough servers, keeping old file")
+        raise SystemExit("no allowed-country servers found; keeping previous vless.json")
 
     configs = []
 
