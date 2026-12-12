@@ -138,32 +138,53 @@ def collect():
 
 
 def geo(ips):
-    found = {}
+    """Accept an IP country only when two independent GeoIP providers agree."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    primary = {}
     chunk = 100
     for i in range(0, len(ips), chunk):
         part = ips[i:i + chunk]
-        payload = [{"query": ip, "fields": "query,countryCode"} for ip in part]
+        payload = [{"query": ip, "fields": "query,status,countryCode"} for ip in part]
         res = None
         for attempt in range(3):
             try:
                 res = post_json("http://ip-api.com/batch", payload)
                 if not isinstance(res, list):
                     res = None
-                    raise RuntimeError("unexpected answer")
+                    raise RuntimeError("unexpected ip-api answer")
                 break
             except Exception as e:
-                print("geo retry %d/3: %s" % (attempt + 1, e))
-                time.sleep(8)
-        if not res:
-            continue
-        for item in res:
-            cc = item.get("countryCode")
-            if cc:
-                found[item["query"]] = cc
-        print("geo:", len(found), "/", len(ips))
-        time.sleep(6)
-    return found
+                print("ip-api retry %d/3: %s" % (attempt + 1, e))
+                time.sleep(5)
+        if res:
+            for item in res:
+                if item.get("status") == "success" and item.get("countryCode"):
+                    primary[item["query"]] = item["countryCode"]
+        print("ip-api:", len(primary), "/", len(ips))
+        time.sleep(2)
 
+    def verify(ip):
+        try:
+            data = json.loads(get("https://ipwho.is/" + urllib.parse.quote(ip), timeout=15, attempts=1))
+            if data.get("success") and data.get("country_code"):
+                return ip, data["country_code"]
+        except Exception as e:
+            print("ipwho verification failed for", ip, e)
+        return ip, None
+
+    verified = {}
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        futures = [pool.submit(verify, ip) for ip in primary]
+        for future in as_completed(futures):
+            ip, second = future.result()
+            first = primary.get(ip)
+            if first and second and first == second:
+                verified[ip] = first
+            else:
+                print("geo rejected:", ip, "ip-api=", first, "ipwho.is=", second)
+    print("geo confirmed by both providers:", len(verified), "/", len(ips))
+    return verified
 
 def flag(cc):
     if not re.match(r"^[A-Z]{2}$", cc):
