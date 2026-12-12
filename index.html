@@ -93,17 +93,6 @@
     <a id="dlBtn" href="vless.json" download><button class="wide">Скачать vless.json</button></a>
   </div>
 
-  <div class="card" id="devicesCard">
-    <h2>Мои устройства <span id="deviceCount" style="float:right;color:var(--dim);font-size:13px">0 / 3</span></h2>
-    <p style="color:var(--dim);font-size:13px;margin:0 0 12px">Можно записать до трёх устройств и скопировать на каждое ссылку подписки.</p>
-    <div id="deviceList"></div>
-    <div class="url" style="margin-top:12px">
-      <input id="deviceName" maxlength="32" placeholder="Например: Мой iPhone" style="flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--txt);font:inherit;font-size:14px">
-      <button class="pri" id="addDeviceBtn" onclick="addDevice()">Добавить</button>
-    </div>
-    <p class="note" style="margin-top:12px">Важно: это локальный список в браузере, а не серверный лимит. Все устройства получают одну и ту же подписку. Если скопировать ссылку на четвёртое устройство, GitHub Pages не сможет его заблокировать или отозвать отдельный доступ.</p>
-  </div>
-
   <div class="card">
     <h2>Серверы</h2>
     <div id="servers"><p style="color:var(--dim);font-size:14px;margin:0">Загрузка…</p></div>
@@ -229,59 +218,6 @@ function copyServer(i){
   copyText(JSON.stringify(CONFIGS[i], null, 2));
 }
 
-const DEVICE_STORE = 'palas_vpn_devices_v1';
-
-function getDevices(){
-  try {
-    const value = JSON.parse(localStorage.getItem(DEVICE_STORE) || '[]');
-    return Array.isArray(value) ? value.slice(0, 3) : [];
-  } catch(e) { return []; }
-}
-
-function saveDevices(items){
-  try { localStorage.setItem(DEVICE_STORE, JSON.stringify(items.slice(0, 3))); }
-  catch(e) { toast('Браузер запретил сохранение'); }
-  renderDevices();
-}
-
-function renderDevices(){
-  const list = document.getElementById('deviceList');
-  if (!list) return;
-  const items = getDevices();
-  document.getElementById('deviceCount').textContent = items.length + ' / 3';
-  document.getElementById('addDeviceBtn').disabled = items.length >= 3;
-  list.innerHTML = items.length ? items.map((item, i) => `
-    <div class="srv">
-      <div class="flag">📱</div>
-      <div class="info">
-        <div class="name">${esc(item.name)}</div>
-        <div class="meta">Устройство ${i + 1} · общая ссылка подписки</div>
-      </div>
-      <button onclick="copyText(subUrl())">Ссылка</button>
-      <button onclick="removeDevice(${i})">Убрать</button>
-    </div>`).join('') : '<p style="color:var(--dim);font-size:13px;margin:0">Пока устройства не добавлены.</p>';
-}
-
-function addDevice(){
-  const input = document.getElementById('deviceName');
-  const name = input.value.trim();
-  if (!name) return toast('Введи название устройства');
-  const items = getDevices();
-  if (items.length >= 3) return toast('Лимит списка — 3 устройства');
-  items.push({name});
-  saveDevices(items);
-  input.value = '';
-  toast('Устройство добавлено');
-}
-
-function removeDevice(index){
-  const items = getDevices();
-  if (index < 0 || index >= items.length) return;
-  items.splice(index, 1);
-  saveDevices(items);
-  toast('Устройство удалено из списка');
-}
-
 function saveKey(){
   const v = document.getElementById('keyInput').value.trim();
   if (!v) return toast('Введи ключ');
@@ -326,7 +262,6 @@ function boot(){
 document.addEventListener('DOMContentLoaded', () => {
   try { KEY = localStorage.getItem('happ_key') || ''; } catch(e){ KEY = ''; }
   boot();
-  renderDevices();
 });
 </script>
 </body>
