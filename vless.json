@@ -1,6 +1,7 @@
+#profile-title: Palas Vpn
 [
   {
-    "remarks": "Palas Vpn",
+    "remarks": "🌍 Auto — Best Server",
     "api": {
       "listen": "[::1]:10085",
       "services": [
