@@ -365,7 +365,7 @@ def main():
     for cc in sorted(countries, key=lambda c: COUNTRY_NAMES.get(c, c)):
         ordered = sorted(countries[cc], key=lambda item: not item.get("manual", False))
         all_servers.extend(ordered[:PER_COUNTRY])
-    configs.append(build_config("🌍 Auto — Best Server", all_servers, 0))
+    configs.append(build_config("Palas Vpn", all_servers, 0))
 
     # Профили стран: до 10 серверов в каждом. Если серверов больше 10,
     # создаём части с тем же названием и номером: France 1, France 2 и т.д.
