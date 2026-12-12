@@ -399,8 +399,6 @@ def main():
         profile_idx += 1
 
     with open(OUT, "w", encoding="utf-8") as f:
-        # Happ reads this directive as the subscription title (max 25 chars).
-        f.write("#profile-title: Palas Vpn\n")
         json.dump(configs, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
