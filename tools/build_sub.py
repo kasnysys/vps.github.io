@@ -31,6 +31,11 @@ PROBE_INTERVAL = "24h"
 PER_COUNTRY_PROFILES = True  # делать отдельные профили на каждую страну
 OUT = "vless.json"
 
+# User-provided server, assigned to the Russia profile.
+MANUAL_VLESS = [
+    "vless://7fc953d6-ae75-46fb-a970-10b57d513487@emerge-02.uiu.fyi:443?encryption=none&security=tls&sni=emerge-02.uiu.fyi&alpn=h2%2C%20http%2F1.1&fp=chrome&type=xhttp&mode=auto&path=%2Fapi%2Fv2%2F#Russia%201",
+]
+
 COUNTRY_NAMES = {
     "AD": "Andorra", "AE": "UAE", "AF": "Afghanistan", "AL": "Albania", "AM": "Armenia",
     "AR": "Argentina", "AT": "Austria", "AU": "Australia", "AZ": "Azerbaijan",
@@ -134,7 +139,28 @@ def collect():
                 }
             except Exception:
                 continue
-    print("unique reality/tcp:", len(servers))
+    for raw in MANUAL_VLESS:
+        try:
+            parsed = urllib.parse.urlsplit(raw)
+            uid = parsed.username or ""
+            host = parsed.hostname or ""
+            port = parsed.port or 443
+            q = dict(urllib.parse.parse_qsl(parsed.query))
+            if not host or not UUID.match(uid):
+                continue
+            key = host + ":" + str(port)
+            servers[key] = {
+                "host": host, "port": int(port), "id": uid,
+                "pbk": "", "sid": "", "sni": q.get("sni", host),
+                "fp": q.get("fp") or "chrome", "flow": "",
+                "country": "RU", "security": "tls",
+                "network": q.get("type", "tcp"),
+                "path": q.get("path", "/"), "mode": q.get("mode", "auto"),
+                "alpn": [v.strip() for v in q.get("alpn", "").split(",") if v.strip()],
+            }
+        except Exception as e:
+            print("manual VLESS parse failed:", e)
+    print("unique servers:", len(servers))
     return list(servers.values())
 
 
@@ -194,14 +220,28 @@ def flag(cc):
 
 
 def outbound(tag, s):
-    reality = {
-        "fingerprint": s["fp"],
-        "publicKey": s["pbk"],
-        "serverName": s["sni"],
-        "show": False,
-    }
-    if s["sid"]:
-        reality["shortId"] = s["sid"]
+    stream = {"network": s.get("network", "tcp")}
+    if s.get("security") == "tls":
+        tls = {"serverName": s["sni"], "fingerprint": s.get("fp", "chrome")}
+        if s.get("alpn"):
+            tls["alpn"] = s["alpn"]
+        stream["security"] = "tls"
+        stream["tlsSettings"] = tls
+        if s.get("network") == "xhttp":
+            stream["xhttpSettings"] = {"path": s.get("path", "/"), "mode": s.get("mode", "auto")}
+    else:
+        reality = {
+            "fingerprint": s["fp"],
+            "publicKey": s["pbk"],
+            "serverName": s["sni"],
+            "show": False,
+        }
+        if s["sid"]:
+            reality["shortId"] = s["sid"]
+        stream["security"] = "reality"
+        stream["realitySettings"] = reality
+        stream["network"] = "tcp"
+        stream["tcpSettings"] = {"header": {"type": "none"}}
 
     return {
         "tag": tag,
@@ -215,12 +255,7 @@ def outbound(tag, s):
             "port": s["port"],
             "security": "auto",
         },
-        "streamSettings": {
-            "network": "tcp",
-            "realitySettings": reality,
-            "security": "reality",
-            "tcpSettings": {"header": {"type": "none"}},
-        },
+        "streamSettings": stream,
     }
 
 
@@ -298,7 +333,7 @@ def main():
 
     by_country = {}
     for s in servers:
-        cc = countries.get(s["host"])
+        cc = s.get("country") or countries.get(s["host"])
         if not cc:
             continue
         by_country.setdefault(cc, []).append(s)
