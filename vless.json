@@ -1,6 +1,6 @@
 [
   {
-    "remarks": "🌍 Auto — Best Server",
+    "remarks": "Palas Vpn 1 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -1913,7 +1913,7 @@
     "stats": {}
   },
   {
-    "remarks": "🇧🇷 Brazil — Auto",
+    "remarks": "Palas Vpn 2 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -2092,7 +2092,7 @@
     "stats": {}
   },
   {
-    "remarks": "🇫🇷 France 1 — Auto",
+    "remarks": "Palas Vpn 3 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -2532,7 +2532,7 @@
     "stats": {}
   },
   {
-    "remarks": "🇫🇷 France 2 — Auto",
+    "remarks": "Palas Vpn 4 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -2971,7 +2971,7 @@
     "stats": {}
   },
   {
-    "remarks": "🇭🇰 Hong Kong 1 — Auto",
+    "remarks": "Palas Vpn 5 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -3409,7 +3409,7 @@
     "stats": {}
   },
   {
-    "remarks": "🇭🇰 Hong Kong 2 — Auto",
+    "remarks": "Palas Vpn 6 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -3617,7 +3617,7 @@
     "stats": {}
   },
   {
-    "remarks": "🇷🇺 Russia 1 — Auto",
+    "remarks": "Palas Vpn 7 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -4055,7 +4055,7 @@
     "stats": {}
   },
   {
-    "remarks": "🇷🇺 Russia 2 — Auto",
+    "remarks": "Palas Vpn 8 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -4493,7 +4493,7 @@
     "stats": {}
   },
   {
-    "remarks": "🇸🇬 Singapore 1 — Auto",
+    "remarks": "Palas Vpn 9 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -4933,7 +4933,7 @@
     "stats": {}
   },
   {
-    "remarks": "🇸🇬 Singapore 2 — Auto",
+    "remarks": "Palas Vpn 10 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -5199,7 +5199,7 @@
     "stats": {}
   },
   {
-    "remarks": "🇸🇪 Sweden 1 — Auto",
+    "remarks": "Palas Vpn 11 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -5639,7 +5639,7 @@
     "stats": {}
   },
   {
-    "remarks": "🇸🇪 Sweden 2 — Auto",
+    "remarks": "Palas Vpn 12 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -5934,7 +5934,7 @@
     "stats": {}
   },
   {
-    "remarks": "🇺🇸 United States 1 — Auto",
+    "remarks": "Palas Vpn 13 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -6372,7 +6372,7 @@
     "stats": {}
   },
   {
-    "remarks": "🇺🇸 United States 2 — Auto",
+    "remarks": "Palas Vpn 14 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -6810,7 +6810,7 @@
     "stats": {}
   },
   {
-    "remarks": "🇳🇱 Netherlands — Auto",
+    "remarks": "Palas Vpn 15 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
@@ -7017,7 +7017,7 @@
     "stats": {}
   },
   {
-    "remarks": "🏳️ Russia",
+    "remarks": "Palas Vpn 16 — Auto",
     "api": {
       "listen": "[::1]:10085",
       "services": [
