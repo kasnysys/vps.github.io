@@ -129,7 +129,7 @@ let KEY = '';
 
 function subUrl(){
   if (WORKER_URL) return WORKER_URL + '/?key=' + encodeURIComponent(KEY);
-  return new URL('vless.json', location.href).href;
+  return 'https://raw.githubusercontent.com/kasnysys/vps.github.io/country-filter-auto/vless.json';
 }
 
 function load(){
