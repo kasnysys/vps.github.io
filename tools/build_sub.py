@@ -153,7 +153,7 @@ def collect():
                 "host": host, "port": int(port), "id": uid,
                 "pbk": "", "sid": "", "sni": q.get("sni", host),
                 "fp": q.get("fp") or "chrome", "flow": "",
-                "country": "RU", "security": "tls",
+                "country": "RU", "manual": True, "security": "tls",
                 "network": q.get("type", "tcp"),
                 "path": q.get("path", "/"), "mode": q.get("mode", "auto"),
                 "alpn": [v.strip() for v in q.get("alpn", "").split(",") if v.strip()],
@@ -351,7 +351,8 @@ def main():
     # профиль по умолчанию: все страны, автовыбор по пингу
     all_servers = []
     for cc in sorted(countries, key=lambda c: COUNTRY_NAMES.get(c, c)):
-        all_servers.extend(countries[cc][:PER_COUNTRY])
+        ordered = sorted(countries[cc], key=lambda item: not item.get("manual", False))
+        all_servers.extend(ordered[:PER_COUNTRY])
     configs.append(build_config("🌍 Auto — Best Server", all_servers, 0))
 
     # Профили стран: до 10 серверов в каждом. Если серверов больше 10,
@@ -359,7 +360,9 @@ def main():
     if PER_COUNTRY_PROFILES:
         profile_idx = 1
         for cc in sorted(countries, key=lambda c: COUNTRY_NAMES.get(c, c)):
-            country_servers = countries[cc]
+            country_servers = sorted(
+                countries[cc], key=lambda item: not item.get("manual", False)
+            )
             # Не более двух профилей (до 20 серверов) на страну.
             limited_servers = country_servers[:PER_COUNTRY * MAX_PROFILES_PER_COUNTRY]
             chunks = [
