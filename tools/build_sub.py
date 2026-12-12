@@ -31,10 +31,17 @@ PROBE_INTERVAL = "24h"
 PER_COUNTRY_PROFILES = True  # делать отдельные профили на каждую страну
 OUT = "vless.json"
 
-# User-provided server, assigned to the Russia profile.
+# User-provided servers, grouped into their requested country profiles.
 MANUAL_VLESS = [
     "vless://7fc953d6-ae75-46fb-a970-10b57d513487@emerge-02.uiu.fyi:443?encryption=none&security=tls&sni=emerge-02.uiu.fyi&alpn=h2%2C%20http%2F1.1&fp=chrome&type=xhttp&mode=auto&path=%2Fapi%2Fv2%2F#Russia%201",
+    "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.26:23576?flow=xtls-rprx-vision&encryption=none&security=reality&sni=fuck.rkn&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&sid=01&type=tcp&headerType=none#Netherlands%206",
+    "vless://d5e432af-add7-41ef-86d1-aa12f7d16ea7@de1.song69.fun:2117?flow=xtls-rprx-vision&encryption=none&security=reality&sni=de1.song69.fun&pbk=pvgNn1v3EzCHgrPLKSqxQzPQIdLfvLhhRnubL0jRJTI&fp=firefox&type=tcp&headerType=none#Netherlands%20Premium",
 ]
+MANUAL_COUNTRIES = {
+    "emerge-02.uiu.fyi": "RU",
+    "51.158.206.26": "NL",
+    "de1.song69.fun": "NL",
+}
 
 COUNTRY_NAMES = {
     "AD": "Andorra", "AE": "UAE", "AF": "Afghanistan", "AL": "Albania", "AM": "Armenia",
@@ -151,9 +158,11 @@ def collect():
             key = host + ":" + str(port)
             servers[key] = {
                 "host": host, "port": int(port), "id": uid,
-                "pbk": "", "sid": "", "sni": q.get("sni", host),
-                "fp": q.get("fp") or "chrome", "flow": "",
-                "country": "RU", "manual": True, "security": "tls",
+                "pbk": q.get("pbk", ""), "sid": q.get("sid", ""),
+                "sni": q.get("sni", host),
+                "fp": q.get("fp") or "chrome", "flow": q.get("flow", ""),
+                "country": MANUAL_COUNTRIES.get(host, "RU"), "manual": True,
+                "security": q.get("security", "tls"),
                 "network": q.get("type", "tcp"),
                 "path": q.get("path", "/"), "mode": q.get("mode", "auto"),
                 "alpn": [v.strip() for v in q.get("alpn", "").split(",") if v.strip()],
@@ -379,9 +388,15 @@ def main():
                 configs.append(build_config(name, chunk, profile_idx))
                 profile_idx += 1
 
-    # Отдельный пользовательский сервер в самом низу подписки.
-    if manual_servers:
-        configs.append(build_config("🏳️ Russia", manual_servers, profile_idx))
+    # Ручные серверы — отдельные профили по указанным пользователем странам.
+    manual_by_country = {}
+    for server in manual_servers:
+        manual_by_country.setdefault(server.get("country", "RU"), []).append(server)
+    for cc in sorted(manual_by_country, key=lambda c: COUNTRY_NAMES.get(c, c)):
+        country_name = COUNTRY_NAMES.get(cc, cc)
+        profile_name = "%s %s — Auto" % (flag(cc), country_name)
+        configs.append(build_config(profile_name, manual_by_country[cc], profile_idx))
+        profile_idx += 1
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(configs, f, ensure_ascii=False, indent=2)
