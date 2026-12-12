@@ -19,9 +19,10 @@ SOURCES = [
 ]
 
 PER_COUNTRY = 10       # максимум серверов в одном профиле страны
+MAX_PROFILES_PER_COUNTRY = 2  # не больше двух профилей на страну
 MIN_PER_COUNTRY = 1    # показывать страну, если найден хотя бы один сервер
 ALLOWED_COUNTRIES = {"BR", "FR", "HK", "RU", "SG", "SE", "US"}
-PROBE_URL = "https://www.google.com/generate_204"
+PROBE_URL = "https://www.gstatic.com/generate_204"
 # Xray пингует серверы один раз при старте и затем спит сутки.
 # Пока замеры не обновятся, leastPing возвращает тот же самый outbound —
 # то есть клиент «залипает» на первом рабочем сервере и не прыгает по другим.
@@ -324,9 +325,11 @@ def main():
         profile_idx = 1
         for cc in sorted(countries, key=lambda c: COUNTRY_NAMES.get(c, c)):
             country_servers = countries[cc]
+            # Не более двух профилей (до 20 серверов) на страну.
+            limited_servers = country_servers[:PER_COUNTRY * MAX_PROFILES_PER_COUNTRY]
             chunks = [
-                country_servers[i:i + PER_COUNTRY]
-                for i in range(0, len(country_servers), PER_COUNTRY)
+                limited_servers[i:i + PER_COUNTRY]
+                for i in range(0, len(limited_servers), PER_COUNTRY)
             ]
             for part_idx, chunk in enumerate(chunks, start=1):
                 country_name = COUNTRY_NAMES.get(cc, cc)
