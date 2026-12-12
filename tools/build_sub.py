@@ -394,7 +394,7 @@ def main():
         manual_by_country.setdefault(server.get("country", "RU"), []).append(server)
     for cc in sorted(manual_by_country, key=lambda c: COUNTRY_NAMES.get(c, c)):
         country_name = COUNTRY_NAMES.get(cc, cc)
-        profile_name = "%s %s — Auto" % (flag(cc), country_name)
+        profile_name = "🏳️ Russia" if cc == "RU" else "%s %s — Auto" % (flag(cc), country_name)
         configs.append(build_config(profile_name, manual_by_country[cc], profile_idx))
         profile_idx += 1
 
