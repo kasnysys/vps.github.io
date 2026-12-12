@@ -280,7 +280,11 @@ def main():
             continue
         by_country.setdefault(cc, []).append(s)
 
-    countries = {cc: arr for cc, arr in by_country.items() if len(arr) >= MIN_PER_COUNTRY}
+    # Жёсткая фильтрация: никакие другие страны не попадут в JSON.
+    countries = {
+        cc: arr for cc, arr in by_country.items()
+        if cc in ALLOWED_COUNTRIES and len(arr) >= MIN_PER_COUNTRY
+    }
     if not countries:
         raise SystemExit("no country with enough servers, keeping old file")
 
@@ -302,6 +306,7 @@ def main():
         json.dump(configs, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
+    print("allowed countries:", ", ".join(sorted(countries)))
     print("profiles: %d, servers in auto: %d" % (len(configs), len(all_servers)))
     for c in configs[1:]:
         print("  ", c["remarks"], "-", len(c["outbounds"]) - 2, "серверов")
