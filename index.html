@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>vless · json подписка</title>
+<title>Zephyr VPN · подписка</title>
 <style>
   :root{
     --bg:#0a0e13; --card:#121821; --card2:#0f1520;
@@ -66,8 +66,8 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>vless json</h1>
-  <p class="sub" id="countLine">подписка · xray</p>
+  <h1>Zephyr VPN</h1>
+  <p class="sub" id="countLine">подписка · xray · vless reality</p>
 
   <div class="card" id="keyCard" style="display:none">
     <div class="label">Ключ доступа</div>
@@ -104,11 +104,11 @@
       <li>Скопируй <b>ссылку подписки</b> выше.</li>
       <li>Happ → <b>Подписки</b> → «+» → <b>Ссылка</b>.</li>
       <li>Вставить, сохранить, «Обновить».</li>
-      <li>Включи первый профиль — <b>🌍 Авто — лучший сервер</b>.</li>
+      <li>Включи первый профиль — <b>⚡️ Zephyr — лучший сервер</b>.</li>
       <li>Xray сам пингует все серверы с твоего телефона и ходит через самый быстрый.</li>
     </ol>
     <p style="color:var(--dim);font-size:13px;margin:14px 0 0">
-      Хочешь конкретную страну? Есть профили <b>🇳🇱 Netherlands — авто</b> и другие — автовыбор внутри страны.
+      Хочешь конкретную страну? Есть профили для Бразилии, Франции, Гонконга, России, Сингапура, Швеции и США — если для страны найдены рабочие конфиги.
       Нужен один сервер? Жми <b>JSON</b> у профиля и в Happ: «+» → <b>Импорт из буфера обмена</b>.
     </p>
   </div>
@@ -129,7 +129,7 @@ let KEY = '';
 
 function subUrl(){
   if (WORKER_URL) return WORKER_URL + '/?key=' + encodeURIComponent(KEY);
-  return new URL('vless.json', location.href).href;
+  return 'https://raw.githubusercontent.com/kasnysys/vps.github.io/country-filter-auto/vless.json';
 }
 
 function load(){
@@ -140,9 +140,14 @@ function load(){
     .then(r => {
       if (r.status === 403) throw new Error('key');
       if (!r.ok) throw new Error('http ' + r.status);
-      return r.json();
+      return r.text();
     })
-    .then(d => { CONFIGS = d; return d; });
+    .then(t => {
+      // vless.json может начинаться с директив Happ (#profile-title, …) — срезаем их
+      const body = t.split('\n').filter(l => !l.startsWith('#')).join('\n');
+      CONFIGS = JSON.parse(body);
+      return CONFIGS;
+    });
 }
 
 function esc(s){
