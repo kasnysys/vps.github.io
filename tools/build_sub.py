@@ -268,6 +268,13 @@ def alive(servers):
     return result
 
 
+COUNTRY_RU = {
+    "BR": "Бразилия", "DE": "Германия", "FI": "Финляндия", "FR": "Франция",
+    "GB": "Британия", "HK": "Гонконг", "NL": "Нидерланды", "RU": "Россия",
+    "SE": "Швеция", "SG": "Сингапур", "US": "США",
+}
+
+
 def flag(cc):
     if not re.match(r"^[A-Z]{2}$", cc):
         return "🌐"
@@ -432,11 +439,11 @@ def main():
     manual_servers = [s for s in servers if s.get("manual")]
     by_country = {}
     for s in servers:
-        if s.get("manual"):
-            continue
-        cc = countries.get(s["host"])
+        # ручные серверы кладём в страну из их описания, остальные — по гео
+        cc = s.get("country") if s.get("manual") else countries.get(s["host"])
         if not cc:
             continue
+        s["country"] = cc
         by_country.setdefault(cc, []).append(s)
 
     # Живость: рукопожатие TCP прошло — сервер рабочий, остальное в мусор.
@@ -455,52 +462,24 @@ def main():
 
     configs = []
 
-    # авто-профиль: до AUTO_MAX_SERVERS самых быстрых живых серверов
-    # со всех стран (ручные серверы приоритетны), автовыбор по пингу
-    ranked = sorted(
-        (s for arr in countries.values() for s in arr),
-        key=lambda s: (not s.get("manual", False), s["ms"]),
-    )
-    all_servers = ranked[:AUTO_MAX_SERVERS]
-    configs.append(build_config("🌍 Auto — Best Server", all_servers, 0))
-
-    # Профили стран: до 10 серверов в каждом. Если серверов больше 10,
-    # создаём части с тем же названием и номером: France 1, France 2 и т.д.
+    # Один профиль = одна страна: флаг + название, автовыбор по пингу внутри.
+    # До 10 серверов в профиле; если больше — части 1, 2, 3… без ограничения.
     if PER_COUNTRY_PROFILES:
         profile_idx = 1
-        for cc in sorted(countries, key=lambda c: COUNTRY_NAMES.get(c, c)):
+        for cc in sorted(countries, key=lambda c: COUNTRY_RU.get(c, c)):
             country_servers = sorted(
                 countries[cc], key=lambda s: (not s.get("manual", False), s["ms"])
             )
-            # Не более двух профилей (до 20 серверов) на страну.
-            limited_servers = country_servers[:PER_COUNTRY * MAX_PROFILES_PER_COUNTRY]
             chunks = [
-                limited_servers[i:i + PER_COUNTRY]
-                for i in range(0, len(limited_servers), PER_COUNTRY)
+                country_servers[i:i + PER_COUNTRY]
+                for i in range(0, len(country_servers), PER_COUNTRY)
             ]
+            country_name = COUNTRY_RU.get(cc, cc)
             for part_idx, chunk in enumerate(chunks, start=1):
-                country_name = COUNTRY_NAMES.get(cc, cc)
-                suffix = (" %d" % part_idx) if len(chunks) > 1 else ""
-                name = "%s %s%s — Auto" % (flag(cc), country_name, suffix)
+                suffix = " %d" % part_idx if len(chunks) > 1 else ""
+                name = "%s %s%s" % (flag(cc), country_name, suffix)
                 configs.append(build_config(name, chunk, profile_idx))
                 profile_idx += 1
-
-    # Ручные серверы — отдельные профили по указанным пользователем странам.
-    manual_by_country = {}
-    for server in manual_servers:
-        manual_by_country.setdefault(server.get("country", "RU"), []).append(server)
-    for cc in sorted(manual_by_country, key=lambda c: COUNTRY_NAMES.get(c, c)):
-        country_name = COUNTRY_NAMES.get(cc, cc)
-        profile_name = "🏳️ Russia" if cc == "RU" else "%s %s — Auto" % (flag(cc), country_name)
-        configs.append(build_config(profile_name, manual_by_country[cc], profile_idx))
-        profile_idx += 1
-
-    # Единая нумерация всех профилей подписки.
-    for profile_number, config in enumerate(configs, start=1):
-        if profile_number == 1:
-            config["remarks"] = "⚡️ Zephyr — лучший сервер"
-        else:
-            config["remarks"] = "⚡️ Zephyr — сервер %d" % profile_number
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(configs, f, ensure_ascii=False, indent=2)
@@ -509,8 +488,8 @@ def main():
     write_text_sub(configs)
 
     print("allowed countries:", ", ".join(sorted(countries)))
-    print("profiles: %d, servers in auto: %d" % (len(configs), len(all_servers)))
-    for c in configs[1:]:
+    print("profiles: %d, live servers: %d" % (len(configs), sum(1 for arr in countries.values() for s in arr if s.get("ms") is not None)))
+    for c in configs:
         print("  ", c["remarks"], "-", len(c["outbounds"]) - 2, "servers")
 
 
