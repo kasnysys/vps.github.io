@@ -140,9 +140,14 @@ function load(){
     .then(r => {
       if (r.status === 403) throw new Error('key');
       if (!r.ok) throw new Error('http ' + r.status);
-      return r.json();
+      return r.text();
     })
-    .then(d => { CONFIGS = d; return d; });
+    .then(t => {
+      // vless.json может начинаться с директив Happ (#profile-title, …) — срезаем их
+      const body = t.split('\n').filter(l => !l.startsWith('#')).join('\n');
+      CONFIGS = JSON.parse(body);
+      return CONFIGS;
+    });
 }
 
 function esc(s){
