@@ -268,6 +268,49 @@ def outbound(tag, s):
     }
 
 
+def write_text_sub(configs, path=None):
+    """Готовая подписка для Happ: директивы в теле + vless://-ссылки."""
+    out = path or os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               os.pardir, "sub.txt")
+    lines = [
+        "#profile-title: Zephyr VPN",
+        "#profile-update-interval: 6",
+        "#profile-web-page-url: https://kasnysys.github.io/vps.github.io/",
+        "",
+    ]
+    server_no = 0
+    for cfg in configs:
+        for out_ in cfg.get("outbounds", []):
+            if not out_.get("tag", "").startswith("s-"):
+                continue
+            server_no += 1
+            remark = "Zephyr %d" % server_no
+            s = out_["settings"]
+            st = out_["streamSettings"]
+            params = {
+                "encryption": "none",
+                "security": st.get("security", "reality"),
+            }
+            reality = st.get("realitySettings", {})
+            params["fp"] = reality.get("fingerprint", "chrome")
+            params["pbk"] = reality.get("publicKey", "")
+            params["sid"] = reality.get("shortId", "")
+            params["sni"] = reality.get("serverName", "")
+            params["type"] = st.get("network", "tcp")
+            flow = s.get("flow") or ""
+            if flow:
+                params["flow"] = flow
+            query = "&".join("%s=%s" % (k, v) for k, v in params.items() if v != "")
+            link = "vless://%s@%s:%d?%s#%s" % (
+                s["id"], s["address"], s["port"], query,
+                urllib.parse.quote(remark),
+            )
+            lines.append(link)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print("text sub:", out)
+
+
 def build_config(remarks, servers, idx):
     outs = []
     for i, s in enumerate(servers, start=1):
@@ -408,6 +451,8 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(configs, f, ensure_ascii=False, indent=2)
         f.write("\n")
+
+    write_text_sub(configs)
 
     print("allowed countries:", ", ".join(sorted(countries)))
     print("profiles: %d, servers in auto: %d" % (len(configs), len(all_servers)))
