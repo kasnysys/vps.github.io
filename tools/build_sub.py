@@ -8,7 +8,9 @@
 """
 
 import json
+import os
 import re
+import socket
 import time
 import urllib.parse
 import urllib.request
@@ -19,9 +21,10 @@ SOURCES = [
 ]
 
 PER_COUNTRY = 10       # максимум серверов в одном профиле страны
+AUTO_MAX_SERVERS = 10  # максимум серверов в общем авто-профиле
 MAX_PROFILES_PER_COUNTRY = 2  # не больше двух профилей на страну
 MIN_PER_COUNTRY = 1    # показывать страну, если найден хотя бы один сервер
-ALLOWED_COUNTRIES = {"BR", "FR", "HK", "RU", "SG", "SE", "US"}
+ALLOWED_COUNTRIES = {"BR", "DE", "FI", "FR", "HK", "NL", "RU", "SG", "SE", "US"}
 PROBE_URL = "https://www.gstatic.com/generate_204"
 # Xray пингует серверы один раз при старте и затем спит сутки.
 # Пока замеры не обновятся, leastPing возвращает тот же самый outbound —
@@ -201,26 +204,69 @@ def geo(ips):
         time.sleep(2)
 
     def verify(ip):
+        """Второе мнение по гео: freeipapi.com, при сбое — ipwho.is.
+        SECOND_GEO=0 отключает второй провайдер (когда оба под лимитами)."""
+        if os.environ.get("SECOND_GEO", "1") != "1":
+            return ip, None
+        try:
+            data = json.loads(get("https://freeipapi.com/api/json/" + urllib.parse.quote(ip), timeout=15, attempts=1))
+            if data.get("countryCode"):
+                return ip, data["countryCode"]
+            raise RuntimeError("no country in answer")
+        except Exception:
+            pass
         try:
             data = json.loads(get("https://ipwho.is/" + urllib.parse.quote(ip), timeout=15, attempts=1))
             if data.get("success") and data.get("country_code"):
                 return ip, data["country_code"]
         except Exception as e:
-            print("ipwho verification failed for", ip, e)
+            print("geo second provider failed for", ip, e)
         return ip, None
 
     verified = {}
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    single_provider = 0
+    with ThreadPoolExecutor(max_workers=2) as pool:
         futures = [pool.submit(verify, ip) for ip in primary]
         for future in as_completed(futures):
             ip, second = future.result()
             first = primary.get(ip)
             if first and second and first == second:
                 verified[ip] = first
+            elif first and not second:
+                # второй провайдер недоступен (лимиты) — доверяем ip-api
+                verified[ip] = first
+                single_provider += 1
             else:
-                print("geo rejected:", ip, "ip-api=", first, "ipwho.is=", second)
-    print("geo confirmed by both providers:", len(verified), "/", len(ips))
+                print("geo rejected:", ip, "ip-api=", first, "second=", second)
+    print("geo confirmed:", len(verified), "/", len(ips),
+          "| single-provider:", single_provider)
     return verified
+
+def alive(servers):
+    """TCP-проверка живости: сервер работает, если рукопожатие проходит.
+    Возвращает {host:port: задержка_мс} только по откликнувшимся."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    def probe(s):
+        t0 = time.time()
+        try:
+            sock = socket.create_connection((s["host"], s["port"]), timeout=5)
+            ms = (time.time() - t0) * 1000
+            sock.close()
+            return s, ms
+        except Exception:
+            return s, None
+
+    result = {}
+    with ThreadPoolExecutor(max_workers=24) as pool:
+        futures = [pool.submit(probe, s) for s in servers]
+        for future in as_completed(futures):
+            s, ms = future.result()
+            if ms is not None:
+                result["%s:%d" % (s["host"], s["port"])] = ms
+    print("alive servers:", len(result), "/", len(servers))
+    return result
+
 
 def flag(cc):
     if not re.match(r"^[A-Z]{2}$", cc):
@@ -393,21 +439,29 @@ def main():
             continue
         by_country.setdefault(cc, []).append(s)
 
-    # Жёсткая фильтрация: никакие другие страны не попадут в JSON.
+    # Живость: рукопожатие TCP прошло — сервер рабочий, остальное в мусор.
+    latencies = alive(list(servers))
+    for s in servers:
+        s["ms"] = latencies.get("%s:%d" % (s["host"], s["port"]))
+
+    # Жёсткая фильтрация: только разрешённые страны и только живые серверы.
     countries = {
-        cc: arr for cc, arr in by_country.items()
-        if cc in ALLOWED_COUNTRIES and len(arr) >= MIN_PER_COUNTRY
+        cc: [s for s in arr if s.get("ms") is not None]
+        for cc, arr in by_country.items()
+        if cc in ALLOWED_COUNTRIES and any(s.get("ms") is not None for s in arr)
     }
     if not countries:
         raise SystemExit("no allowed-country servers found; keeping previous vless.json")
 
     configs = []
 
-    # профиль по умолчанию: все страны, автовыбор по пингу
-    all_servers = []
-    for cc in sorted(countries, key=lambda c: COUNTRY_NAMES.get(c, c)):
-        ordered = sorted(countries[cc], key=lambda item: not item.get("manual", False))
-        all_servers.extend(ordered[:PER_COUNTRY])
+    # авто-профиль: до AUTO_MAX_SERVERS самых быстрых живых серверов
+    # со всех стран (ручные серверы приоритетны), автовыбор по пингу
+    ranked = sorted(
+        (s for arr in countries.values() for s in arr),
+        key=lambda s: (not s.get("manual", False), s["ms"]),
+    )
+    all_servers = ranked[:AUTO_MAX_SERVERS]
     configs.append(build_config("🌍 Auto — Best Server", all_servers, 0))
 
     # Профили стран: до 10 серверов в каждом. Если серверов больше 10,
@@ -416,7 +470,7 @@ def main():
         profile_idx = 1
         for cc in sorted(countries, key=lambda c: COUNTRY_NAMES.get(c, c)):
             country_servers = sorted(
-                countries[cc], key=lambda item: not item.get("manual", False)
+                countries[cc], key=lambda s: (not s.get("manual", False), s["ms"])
             )
             # Не более двух профилей (до 20 серверов) на страну.
             limited_servers = country_servers[:PER_COUNTRY * MAX_PROFILES_PER_COUNTRY]
@@ -449,24 +503,10 @@ def main():
             config["remarks"] = "⚡️ Zephyr — сервер %d" % profile_number
 
     with open(OUT, "w", encoding="utf-8") as f:
-        # Директивы Happ: raw.githubusercontent не отдаёт HTTP-заголовки,
-        # поэтому имя подписки читается из тела (fallback по документации Happ).
-        f.write("#profile-title: Zephyr VPN\n")
-        f.write("#profile-update-interval: 6\n")
         json.dump(configs, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
     write_text_sub(configs)
-
-    # JSON-подписка с названием для Happ: директивы первой строкой (raw.githubusercontent
-    # не умеет HTTP-заголовки, Happ читает директивы из тела как fallback).
-    out2 = os.path.join(os.path.dirname(os.path.abspath(OUT)), "vless-title.json")
-    with open(out2, "w", encoding="utf-8") as f:
-        f.write("#profile-title: Zephyr VPN\n")
-        f.write("#profile-update-interval: 6\n")
-        json.dump(configs, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    print("json with title:", out2)
 
     print("allowed countries:", ", ".join(sorted(countries)))
     print("profiles: %d, servers in auto: %d" % (len(configs), len(all_servers)))
