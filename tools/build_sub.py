@@ -449,6 +449,10 @@ def main():
             config["remarks"] = "⚡️ Zephyr — сервер %d" % profile_number
 
     with open(OUT, "w", encoding="utf-8") as f:
+        # Директивы Happ: raw.githubusercontent не отдаёт HTTP-заголовки,
+        # поэтому имя подписки читается из тела (fallback по документации Happ).
+        f.write("#profile-title: Zephyr VPN\n")
+        f.write("#profile-update-interval: 6\n")
         json.dump(configs, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
