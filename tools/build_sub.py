@@ -242,20 +242,24 @@ def geo(ips):
           "| single-provider:", single_provider)
     return verified
 
-def alive(servers):
-    """TCP-проверка живости: сервер работает, если рукопожатие проходит.
+def alive(servers, attempts=3):
+    """TCP-проверка живости с повторами: публичные серверы флапают,
+    одна неудачная попытка не повод выкидывать сервер из подписки.
     Возвращает {host:port: задержка_мс} только по откликнувшимся."""
     from concurrent.futures import ThreadPoolExecutor, as_completed
 
     def probe(s):
-        t0 = time.time()
-        try:
-            sock = socket.create_connection((s["host"], s["port"]), timeout=5)
-            ms = (time.time() - t0) * 1000
-            sock.close()
-            return s, ms
-        except Exception:
-            return s, None
+        ms = None
+        for _ in range(attempts):
+            t0 = time.time()
+            try:
+                sock = socket.create_connection((s["host"], s["port"]), timeout=5)
+                ms = (time.time() - t0) * 1000
+                sock.close()
+                break
+            except Exception:
+                time.sleep(1)
+        return s, ms
 
     result = {}
     with ThreadPoolExecutor(max_workers=24) as pool:
@@ -269,9 +273,22 @@ def alive(servers):
 
 
 COUNTRY_RU = {
-    "BR": "Бразилия", "DE": "Германия", "FI": "Финляндия", "FR": "Франция",
-    "GB": "Британия", "HK": "Гонконг", "NL": "Нидерланды", "RU": "Россия",
-    "SE": "Швеция", "SG": "Сингапур", "US": "США",
+    "AE": "ОАЭ", "AL": "Албания", "AR": "Аргентина", "AT": "Австрия",
+    "AU": "Австралия", "BE": "Бельгия", "BG": "Болгария",
+    "BR": "Бразилия", "CA": "Канада", "CH": "Швейцария", "CL": "Чили",
+    "CN": "Китай", "CO": "Колумбия", "CY": "Кипр", "CZ": "Чехия",
+    "DE": "Германия", "DK": "Дания", "EE": "Эстония", "ES": "Испания",
+    "FI": "Финляндия", "FR": "Франция", "GB": "Британия", "GR": "Греция",
+    "HK": "Гонконг", "HR": "Хорватия", "HU": "Венгрия", "IE": "Ирландия",
+    "IL": "Израиль", "IN": "Индия", "IQ": "Ирак", "IR": "Иран",
+    "IS": "Исландия", "IT": "Италия", "JP": "Япония", "KR": "Корея",
+    "KZ": "Казахстан", "LT": "Литва", "LV": "Латвия", "MD": "Молдова",
+    "MX": "Мексика", "MY": "Малайзия", "NE": "Нигер", "NL": "Нидерланды",
+    "NO": "Норвегия", "NZ": "Новая Зеландия", "PL": "Польша",
+    "PT": "Португалия", "RO": "Румыния", "RS": "Сербия", "RU": "Россия",
+    "SE": "Швеция", "SG": "Сингапур", "SK": "Словакия", "TW": "Тайвань",
+    "TR": "Турция", "UA": "Украина", "US": "США", "VN": "Вьетнам",
+    "ZA": "ЮАР",
 }
 
 
@@ -460,11 +477,12 @@ def main():
     for s in servers:
         s["ms"] = latencies.get("%s:%d" % (s["host"], s["port"]))
 
-    # Жёсткая фильтрация: только разрешённые страны и только живые серверы.
+    # Все страны с живыми серверами: фильтр убран — ни одна страна
+    # не должна внезапно пропадать из подписки между сборками.
     countries = {
         cc: [s for s in arr if s.get("ms") is not None]
         for cc, arr in by_country.items()
-        if cc in ALLOWED_COUNTRIES and any(s.get("ms") is not None for s in arr)
+        if any(s.get("ms") is not None for s in arr)
     }
     if not countries:
         raise SystemExit("no allowed-country servers found; keeping previous vless.json")
@@ -483,7 +501,7 @@ def main():
                 country_servers[i:i + PER_COUNTRY]
                 for i in range(0, len(country_servers), PER_COUNTRY)
             ]
-            country_name = COUNTRY_RU.get(cc, cc)
+            country_name = COUNTRY_RU.get(cc) or COUNTRY_NAMES.get(cc, cc)
             for part_idx, chunk in enumerate(chunks, start=1):
                 suffix = " %d" % part_idx if len(chunks) > 1 else ""
                 name = "%s %s%s" % (flag(cc), country_name, suffix)
