@@ -325,8 +325,17 @@ def write_text_sub(configs, path=None):
     """Готовая подписка для Happ: директивы в теле + vless://-ссылки."""
     out = path or os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                os.pardir, "sub.txt")
+    # счётчик для Happ: лимит 1 ГБ, сброс в начале месяца сборки
+    gb = 1024 * 1024 * 1024
+    now = time.gmtime()
+    if now.tm_mon == 12:
+        nxt = (now.tm_year + 1, 1)
+    else:
+        nxt = (now.tm_year, now.tm_mon + 1)
+    month_end = int(time.mktime((nxt[0], nxt[1], 1, 0, 0, 0, 0, 0, 0)))
     lines = [
         "#profile-title: Zephyr VPN",
+        "#subscription-userinfo: upload=0; download=0; total=%d; expire=%d" % (gb, month_end),
         "#profile-update-interval: 6",
         "#profile-web-page-url: https://kasnysys.github.io/vps.github.io/",
         "",
