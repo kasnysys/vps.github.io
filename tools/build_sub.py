@@ -400,7 +400,10 @@ def main():
 
     # Единая нумерация всех профилей подписки.
     for profile_number, config in enumerate(configs, start=1):
-        config["remarks"] = "Palas Vpn %d — Auto" % profile_number
+        if profile_number == 1:
+            config["remarks"] = "⚡️ Zephyr — лучший сервер"
+        else:
+            config["remarks"] = "⚡️ Zephyr — сервер %d" % profile_number
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(configs, f, ensure_ascii=False, indent=2)
