@@ -454,6 +454,16 @@ def main():
 
     write_text_sub(configs)
 
+    # JSON-подписка с названием для Happ: директивы первой строкой (raw.githubusercontent
+    # не умеет HTTP-заголовки, Happ читает директивы из тела как fallback).
+    out2 = os.path.join(os.path.dirname(os.path.abspath(OUT)), "vless-title.json")
+    with open(out2, "w", encoding="utf-8") as f:
+        f.write("#profile-title: Zephyr VPN\n")
+        f.write("#profile-update-interval: 6\n")
+        json.dump(configs, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print("json with title:", out2)
+
     print("allowed countries:", ", ".join(sorted(countries)))
     print("profiles: %d, servers in auto: %d" % (len(configs), len(all_servers)))
     for c in configs[1:]:
