@@ -1,7 +1,4 @@
-#profile-title: Zephyr VPN
-#subscription-userinfo: upload=0; download=0; total=1073741824; expire=1798761600
-#profile-update-interval: 6
-#profile-web-page-url: https://kasnysys.github.io/vps.github.io/
+
  [
     {
         "remarks": "💦 1. VLESS — Домен : 443",
